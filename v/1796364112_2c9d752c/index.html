@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>티니핑 하츄핑간호 장면 1</title>
+<style>
+body{margin:0;background:#101216;color:#f2f2f2;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center}
+.w{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:22px;margin:6px 0 14px}
+video{width:100%;border-radius:14px;background:#000}
+.bar{height:8px;background:#2b2f37;border-radius:9px;overflow:hidden;margin:16px 0 8px}
+.bar i{display:block;height:100%;width:0;background:#ffd54a;transition:width .2s}
+#st{font-size:15px;color:#b8bcc6;min-height:22px}
+button{width:100%;margin-top:14px;padding:18px;font-size:21px;font-weight:700;border:0;border-radius:16px;background:#ffd54a;color:#1a1a1a}
+button:disabled{background:#3a3f49;color:#8a8f99}
+.n{font-size:14px;color:#8a8f99;margin-top:18px;line-height:1.6}
+a{color:#7dd3fc}
+</style></head><body><div class="w">
+<h1>🎬 티니핑 하츄핑간호 장면 1</h1>
+<video src="video.mp4" controls playsinline preload="metadata"></video>
+<div class="bar"><i id="bar"></i></div>
+<div id="st">영상 불러오는 중…</div>
+<button id="save" disabled>📥 휴대폰에 저장</button>
+<div class="n">아이폰: 단추를 누르고 「비디오 저장」 → 사진 앱에 들어가요<br>안드로이드: 단추를 누르면 바로 저장돼요 (갤러리 · 다운로드)<br>이 페이지는 1일 뒤에 저절로 지워져요 · <a href="video.mp4">영상만 열기</a></div>
+</div><script>
+var V="video.mp4",NAME="더빙_티니핑 하츄핑간호 장면 1.mp4",blob=null;
+var st=document.getElementById("st"),bar=document.getElementById("bar"),btn=document.getElementById("save");
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function fail(){st.textContent="미리 불러오지 못했어요. 단추를 누르면 영상이 열려요 (거기서 저장)";btn.disabled=false;btn.textContent="▶ 영상 열기";btn.onclick=function(){location.href=V;};}
+fetch(V).then(function(r){
+ if(!r.ok)throw 0;
+ var total=+(r.headers.get("Content-Length")||0);
+ if(!r.body||!r.body.getReader)return r.blob();
+ var rd=r.body.getReader(),got=0,parts=[];
+ function pump(){return rd.read().then(function(x){
+  if(x.done)return new Blob(parts,{type:"video/mp4"});
+  parts.push(x.value);got+=x.value.length;
+  if(total){var p=Math.round(got*100/total);bar.style.width=p+"%";st.textContent="영상 불러오는 중… "+p+"%";}
+  return pump();});}
+ return pump();
+}).then(function(b){blob=b;bar.style.width="100%";btn.disabled=false;st.textContent="준비됐어요! 아래 단추를 누르세요";}).catch(fail);
+btn.onclick=function(){
+ if(!blob)return;
+ var f=null;try{f=new File([blob],NAME,{type:"video/mp4"});}catch(e){}
+ if(ios&&f&&navigator.canShare&&navigator.canShare({files:[f]})){
+  navigator.share({files:[f]}).then(function(){st.textContent="저장했어요! 사진 앱을 보세요";}).catch(function(e){if(e&&e.name!=="AbortError")down();});
+  return;}
+ down();
+};
+function down(){
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=NAME;document.body.appendChild(a);a.click();a.remove();
+ st.textContent=ios?"「다운로드」 → 파일 앱 › 다운로드에 저장돼요":"저장했어요! 갤러리나 「다운로드」를 보세요";
+}
+</script></body></html>
